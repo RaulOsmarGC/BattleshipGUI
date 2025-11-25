@@ -33,13 +33,13 @@ public class BattleshipConsola implements VistaJuego {
 
     @Override
     public void actualizarTableroPropio(char[][] tablero) {
-        System.out.println("\n=== TU TABLERO ===");
+        System.out.println("\nTU TABLERO");
         mostrarTablero(tablero);
     }
 
     @Override
     public void actualizarTableroEnemigo(char[][] tablero) {
-        System.out.println("\n=== TABLERO ENEMIGO ===");
+        System.out.println("\nTABLERO ENEMIGO");
         mostrarTablero(tablero);
     }
 
@@ -106,7 +106,7 @@ public class BattleshipConsola implements VistaJuego {
 
     @Override
     public void reportarFinJuego(boolean ganaste) {
-        System.out.println(ganaste ? "¡FIN DEL JUEGO: GANASTE!" : "¡FIN DEL JUEGO: PERDISTE!");
+        System.out.println(ganaste ? "¡FIN DEL JUEGO: GANASTE!" : "FIN DEL JUEGO: PERDISTE");
     }
 
     private void mostrarTablero(char[][] tablero) {

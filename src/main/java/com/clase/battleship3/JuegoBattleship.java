@@ -33,8 +33,8 @@ public class JuegoBattleship {
     private void inicializarTableros() {
         for (int i = 0; i < TAMANIO_TABLERO; i++) {
             for (int j = 0; j < TAMANIO_TABLERO; j++) {
-                tableroPropio[i][j] = '~'; // Agua
-                tableroEnemigo[i][j] = '?'; // Desconocido
+                tableroPropio[i][j] = '~';
+                tableroEnemigo[i][j] = '?';
             }
         }
     }
@@ -88,29 +88,25 @@ public class JuegoBattleship {
     }
 
     public boolean recibirDisparo(int fila, int columna) {
-        // Verificar si ya fue disparado aquí
         if (tableroPropio[fila][columna] == 'X' || tableroPropio[fila][columna] == 'O') {
-            return false; // Ya fue disparado aquí
+            return false;
         }
 
         if (tableroPropio[fila][columna] != '~') {
-            // ¡Impacto! - encontrar qué barco fue golpeado
             char caracterBarco = tableroPropio[fila][columna];
             String tipoBarco = obtenerTipoBarcoDesdeCaracter(caracterBarco);
 
-            // VERIFICACIÓN DE SEGURIDAD AÑADIDA
             if (impactosPorBarco.containsKey(tipoBarco)) {
                 impactosPorBarco.put(tipoBarco, impactosPorBarco.get(tipoBarco) + 1);
             } else {
-                // Si el barco no está en el mapa, lo agregamos
                 System.out.println("Advertencia: Barco no registrado '" + tipoBarco + "' encontrado. Registrando...");
                 impactosPorBarco.put(tipoBarco, 1);
             }
 
-            tableroPropio[fila][columna] = 'X'; // Barco impactado
+            tableroPropio[fila][columna] = 'X';
             return true;
         } else {
-            tableroPropio[fila][columna] = 'O'; // Agua impactada
+            tableroPropio[fila][columna] = 'O';
             return false;
         }
     }
@@ -131,10 +127,7 @@ public class JuegoBattleship {
 
     public String obtenerTipoBarcoEn(int fila, int columna) {
         char c = tableroPropio[fila][columna];
-        // Si es un impacto previo, buscar en la posición original
         if (c == 'X') {
-            // En un juego real necesitarías guardar el tipo de barco original
-            // Por ahora retornamos "DESCONOCIDO"
             return "DESCONOCIDO";
         }
         return obtenerTipoBarcoDesdeCaracter(c);
@@ -152,7 +145,6 @@ public class JuegoBattleship {
     }
 
     public boolean estaBarcoHundido(String tipoBarco) {
-        // VERIFICACIÓN DE SEGURIDAD AÑADIDA
         if (!impactosPorBarco.containsKey(tipoBarco) || !barcos.containsKey(tipoBarco)) {
             return false;
         }

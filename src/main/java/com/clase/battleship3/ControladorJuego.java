@@ -23,11 +23,11 @@ public class ControladorJuego {
 
         try {
             if (esServidor) {
-                vista.mostrarMensaje("Esperando conexión de oponente...");
+                vista.mostrarMensaje("Esperando conexión");
                 red.esperarConexion();
             } else {
                 String ip = vista.pedirIPServidor();
-                vista.mostrarMensaje("Conectando a " + ip + "...");
+                vista.mostrarMensaje("Conectando a " + ip);
                 red.conectarAPartida(ip);
             }
             vista.mostrarMensaje("Conectado");
@@ -115,11 +115,11 @@ public class ControladorJuego {
                 modelo.registrarFallo(msg.x, msg.y);
                 break;
             case ProtocoloBattleship.HUNDIDO:
-                vista.mostrarMensaje("¡HUNDIDO! " + msg.tipoBarco + " en (" + msg.x + "," + msg.y + ")");
+                vista.mostrarMensaje("HUNDIDO " + msg.tipoBarco + " en (" + msg.x + "," + msg.y + ")");
                 modelo.registrarImpacto(msg.x, msg.y);
                 break;
             case ProtocoloBattleship.JUEGO_TERMINADO:
-                vista.mostrarMensaje("¡GANASTE!");
+                vista.mostrarMensaje("GANASTE");
                 vista.reportarFinJuego(true);
                 return false;
         }
@@ -139,25 +139,20 @@ public class ControladorJuego {
         ProtocoloBattleship.Mensaje msg = ProtocoloBattleship.parsearMensaje(mensajeEntrante);
 
         if (msg.comando.equals(ProtocoloBattleship.DISPARAR)) {
-            // CORRECCIÓN: Identificar el barco ANTES de que recibirDisparo ponga la 'X'
             String tipoBarco = modelo.obtenerTipoBarcoEn(msg.x, msg.y);
 
-            // Ahora sí procesamos el impacto (esto pondrá la X en el tablero)
             boolean impacto = modelo.recibirDisparo(msg.x, msg.y);
 
             if (impacto) {
-                // Ya no preguntamos al modelo, usamos la variable 'tipoBarco' que guardamos al principio
                 if (tipoBarco.equals("DESCONOCIDO")) {
-                    // Esto pasa si disparan a un lugar que ya tenía X, por si acaso
                     red.enviarMensaje(ProtocoloBattleship.construirMensajeResultado(
                             ProtocoloBattleship.IMPACTO, msg.x, msg.y, null));
                     vista.mostrarMensaje("El oponente impactó en (" + msg.x + "," + msg.y + ")");
                 }
                 else if (modelo.estaBarcoHundido(tipoBarco)) {
                     if (modelo.todosBarcosHundidos()) {
-                        // AQUÍ es donde se detecta la victoria
                         red.enviarMensaje(ProtocoloBattleship.JUEGO_TERMINADO);
-                        vista.mostrarMensaje("¡HAS PERDIDO! Toda tu flota ha sido hundida.");
+                        vista.mostrarMensaje("HAS PERDIDO Toda tu flota ha sido hundida.");
                         vista.reportarFinJuego(false);
                         return false;
                     } else {

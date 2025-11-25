@@ -38,7 +38,7 @@ public class BattleshipGUI extends Application implements VistaJuego {
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(10));
 
-        estadoLabel = new Label("Bienvenido a Battleship");
+        estadoLabel = new Label("BATTLESHIP");
         estadoLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
         root.setTop(estadoLabel);
         BorderPane.setAlignment(estadoLabel, Pos.CENTER);
@@ -47,13 +47,13 @@ public class BattleshipGUI extends Application implements VistaJuego {
         tablerosBox.setAlignment(Pos.CENTER);
 
         VBox boxPropio = new VBox(5);
-        boxPropio.getChildren().add(new Label("TU FLOTA"));
+        boxPropio.getChildren().add(new Label("MAPA ALIADO"));
         gridPropio = new GridPane();
         inicializarTableroPropio();
         boxPropio.getChildren().add(gridPropio);
 
         VBox boxEnemigo = new VBox(5);
-        boxEnemigo.getChildren().add(new Label("RADAR ENEMIGO"));
+        boxEnemigo.getChildren().add(new Label("MAPA ENEMIGO"));
         gridEnemigo = new GridPane();
         inicializarTableroEnemigo();
         boxEnemigo.getChildren().add(gridEnemigo);
@@ -177,7 +177,7 @@ public class BattleshipGUI extends Application implements VistaJuego {
         Platform.runLater(() -> {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setTitle("Modo de Juego");
-            alert.setHeaderText("Selecciona tu rol");
+            alert.setHeaderText("Selecciona tu modo de conexión");
             ButtonType btnServer = new ButtonType("Crear Partida (Servidor)");
             ButtonType btnClient = new ButtonType("Unirse (Cliente)");
             alert.getButtonTypes().setAll(btnServer, btnClient);
@@ -228,7 +228,7 @@ public class BattleshipGUI extends Application implements VistaJuego {
     @Override
     public int[] pedirDisparo() {
         Platform.runLater(() -> {
-            estadoLabel.setText("¡TU TURNO! Selecciona una coordenada.");
+            estadoLabel.setText("Selecciona una coordenada.");
             for (Button[] fila : botonesEnemigos) {
                 for (Button btn : fila) btn.setDisable(false);
             }
